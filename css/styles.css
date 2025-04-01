@@ -1,7 +1,5 @@
 body {
-    font-family: 'Manrope', sans-serif;
-    font-weight: 600;
-    
+    font-family: 'Helvetica Neue', 'Helvetica', sans-serif;
     line-height: 1.5;
 }
 
@@ -17,7 +15,7 @@ h1 {
 }
 
 h2 {
-    font-size: 30px;
+    font-size: 28px;
     font-weight: bolder;
     margin-bottom: 10px;
     margin-top: 0px;
@@ -27,18 +25,18 @@ b {
     font-weight: 800;
 }
 
-a:link {
-    color: black;
-    text-decoration: underline;
-    text-decoration-thickness: 1.5px;
+a:link, a:visited {
+    color: #1e88e5;
+    text-decoration: none;
+    font-weight: 500;
 }
 
 a:hover {
-    color: grey;
+    color: #0d47a1;
 }
 
-a:visited {
-    color: black;
+.publication {
+    margin-bottom: 5px; /* Adjust the value as needed */
 }
 
 .project a:link {
@@ -114,9 +112,9 @@ a:visited {
 }
 
 .author {
+    font-weight: normal;
     font-style: italic;
     color: grey;
-    font-size: 14px;
 }
 
 .project-discription {
@@ -166,7 +164,13 @@ https://codepen.io/sdthornton/pen/wBZdXq
 
 .email {
     margin-top: 0px;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
+}
+
+.acknowledgement {
+    margin-top: 50px;
+    font-size: small;
+    color: grey;
 }
 
 .date {
