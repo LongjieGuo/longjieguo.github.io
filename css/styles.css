@@ -36,7 +36,27 @@ a:hover {
 }
 
 .publication {
-    margin-bottom: 5px; /* Adjust the value as needed */
+    margin-bottom: 20px; /* Adjust the value as needed */
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.publication-thumbnail {
+    width: 25%;
+    flex-shrink: 0;
+}
+
+.publication-image {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.publication-content {
+    width: 75%;
+    flex-grow: 1;
 }
 
 .project a:link {
@@ -193,9 +213,22 @@ https://codepen.io/sdthornton/pen/wBZdXq
     .top-row-container {display: block; text-align: center;}
     .top-row-left-col {width: 100%;}
     .top-row-right-col {width: 100%;}
-    
+
     .rightmost-icon {margin-right: 0px;}
     .profile-photo {margin-top: 10px;}
+
+    .publication {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .publication-thumbnail {
+        width: 100%;
+    }
+
+    .publication-content {
+        width: 100%;
+    }
 }
 
 @media only screen and (min-width: 675px) and (max-width: 866px) {
