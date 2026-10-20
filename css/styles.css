@@ -328,7 +328,13 @@ h2 {
         align-items: center;
     }
     .intro > div { display: contents; }
-    .profile-photo { grid-row: 1 / span 2; width: 54px; height: 54px; }
+    /* As large as fits while "Pronounce my name…" (~206px) stays on one line */
+    .profile-photo {
+        grid-row: 1 / span 2;
+        width: clamp(56px, calc(100vw - 292px), 96px);
+        height: auto;
+        aspect-ratio: 1;
+    }
     .intro h1 { grid-area: 1 / 2; align-self: end; }
     .intro .pronounce { grid-area: 2 / 2; align-self: start; }
     .intro .contact { grid-area: 3 / 1 / 4 / -1; margin-top: 14px; }
