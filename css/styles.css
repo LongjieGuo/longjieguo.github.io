@@ -170,10 +170,12 @@ h2 {
 }
 /* Tighter lines beside the photo so the text block matches its height */
 .intro p, .intro .links { line-height: 1.45; }
+.intro > div { min-width: 0; }
 
+/* Same height as the three lines of text beside it */
 .profile-photo {
-    width: 112px;
-    height: 112px;
+    width: 86px;
+    height: 86px;
     border-radius: 999px;
     object-fit: cover;
     flex-shrink: 0;
@@ -276,6 +278,8 @@ h2 {
 .links .sep { margin: 0 8px; }
 
 .contact { margin-top: 8px; font-weight: 500; }
+/* Items wrap as whole units, so a narrow screen moves the last links to a new line */
+.links { display: flex; flex-wrap: wrap; align-items: baseline; }
 .links a { white-space: nowrap; }
 
 /* ---------- Entrance animation ---------- */
@@ -303,8 +307,18 @@ h2 {
     .container { padding: 40px 32px 48px; }
     .nav { gap: 18px; }
     .site-header { margin-bottom: 40px; }
-    .intro { gap: 16px; }
-    .profile-photo { width: 88px; height: 88px; }
+    /* Photo sits beside name + pronunciation; links get their own full-width row */
+    .intro {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 0 14px;
+        align-items: center;
+    }
+    .intro > div { display: contents; }
+    .profile-photo { grid-row: 1 / span 2; width: 54px; height: 54px; }
+    .intro h1 { grid-area: 1 / 2; align-self: end; }
+    .intro .pronounce { grid-area: 2 / 2; align-self: start; }
+    .intro .contact { grid-area: 3 / 1 / 4 / -1; margin-top: 14px; }
     .pub { flex-direction: column; gap: 12px; }
     .pub-thumb { width: 100%; }
     .news li { grid-template-columns: 1fr; gap: 2px; }
