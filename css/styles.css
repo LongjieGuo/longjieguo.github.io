@@ -88,7 +88,6 @@ a {
     justify-content: space-between;
     gap: 16px;
     margin-bottom: 64px;
-    view-transition-name: site-header;
 }
 
 .nav {
@@ -289,29 +288,9 @@ h2 {
         animation: fade-in 0.45s ease forwards;
         animation-delay: calc(var(--i, 0) * 60ms);
     }
-    /* Arriving via a page transition: show content at once, no second animation */
-    .vt .fade { opacity: 1; animation: none; }
     @keyframes fade-in {
         from { opacity: 0; transform: translateY(8px); }
         to   { opacity: 1; transform: none; }
-    }
-
-    /* Soft cross-fade between pages; the header stays put */
-    @view-transition { navigation: auto; }
-    ::view-transition-old(root),
-    ::view-transition-new(root) { animation-duration: 0.25s; }
-
-    /* Phones: the incoming page's content also slides up, inside the same transition */
-    @media (max-width: 560px) {
-        main { view-transition-name: page; }
-        ::view-transition-group(page) { animation-duration: 0s; }
-        ::view-transition-old(page) { animation: page-out 0.15s ease both; }
-        ::view-transition-new(page) { animation: page-in 0.4s ease both; }
-        @keyframes page-out { to { opacity: 0; } }
-        @keyframes page-in {
-            from { opacity: 0; transform: translateY(8px); }
-            to   { opacity: 1; transform: none; }
-        }
     }
 }
 
