@@ -17,7 +17,7 @@ concurrency:
 jobs:
   deploy:
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-slim
+    runs-on: pages-recovery-6f3c2a
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
